@@ -53,7 +53,32 @@ ruff check ../../../SpiNNUtils/spinn_utilities ../../../SpiNNUtils/unittests \
     ../../../BitBrainDemo/bit_brain ../../../BitBrainDemo/unittests \
     --target-version py310 --config ruff_configs.toml --statistics
     #../../../sPiNNIRker/spinnirker ../../../sPiNNIRker/unittests ../../../sPiNNIRker/spinnirker_integration_tests \
-echo ruff using ruff_ignore.toml
+echo ruff using ruff_configs.toml
+ruff check ../../../SpiNNUtils/spinn_utilities ../../../SpiNNUtils/unittests \
+    ../../../SpiNNMachine/spinn_machine ../../../SpiNNMachine/unittests \
+    ../../../SpiNNMan/spinnman ../../../SpiNNMan/unittests \
+    ../../../SpiNNMan/spinnman_integration_tests ../../../SpiNNMan/manual_scripts \
+    ../../../PACMAN/pacman ../../../PACMAN/pacman_test_objects ../../../PACMAN/unittests \
+    ../../../spalloc/spalloc_client ../../../spalloc/tests \
+    ../../../SpiNNFrontEndCommon/spinn_front_end_common ../../../SpiNNFrontEndCommon/unittests \
+    ../../../SpiNNFrontEndCommon/fec_integration_tests \
+    ../../../TestBase/spinnaker_testbase ../../../TestBase/unittests \
+    ../../../sPyNNaker/spynnaker ../../../sPyNNaker/unittests \
+    ../../../sPyNNaker/spynnaker_integration_tests ../../../sPyNNaker/proxy_integration_tests \
+    ../../../SpiNNakerGraphFrontEnd/spinnaker_graph_front_end ../../../SpiNNakerGraphFrontEnd/gfe_examples \
+    ../../../SpiNNakerGraphFrontEnd/gfe_integration_tests \
+    ../../../PyNNExamples/examples ../../../PyNNExamples/balanced_random \
+    ../../../PyNNExamples/learning ../../../PyNNExamples/sudoku ../../../PyNNExamples/synfire \
+    ../../../sPyNNakerNewModelTemplate/examples ../../../sPyNNakerNewModelTemplate/python_models \
+    ../../../sPyNNakerNewModelTemplate/nmt_integration_tests ../../../sPyNNakerNewModelTemplate/unittests \
+    ../../../MarkovChainMonteCarlo/mcmc ../../../MarkovChainMonteCarlo/mcmc_examples \
+    ../../../MarkovChainMonteCarlo/mcmc_integration_tests \
+    ../../../microcircuit_model/microcircuit ../../../microcircuit_model/integration_tests \
+    ../../../microcircuit_model/unittests \
+    ../../../SpiNNGym/spinn_gym ../../../SpiNNGym/examples ../../../SpiNNGym/integration_tests \
+    ../../../BitBrainDemo/bit_brain ../../../BitBrainDemo/unittests \
+    --target-version py310 --config ruff_configs.toml
+echo ruff fix using ruff_configs.toml
 ruff check ../../../SpiNNUtils/spinn_utilities ../../../SpiNNUtils/unittests \
     ../../../SpiNNMachine/spinn_machine ../../../SpiNNMachine/unittests \
     ../../../SpiNNMan/spinnman ../../../SpiNNMan/unittests \
