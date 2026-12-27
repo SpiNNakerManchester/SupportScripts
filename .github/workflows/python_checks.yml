@@ -146,8 +146,8 @@ env:
 
 jobs:
   validate:
-    # Everything as checks but do validation steps first
-    strategy:
+    # Run the project-wide validation and lint checks independently of pytest.
+    strategy: &validation-strategy
       matrix:
         include:
           - runner: ubuntu-latest
@@ -157,7 +157,8 @@ jobs:
     timeout-minutes: 20
 
     steps:
-    - name: Prepare
+    - &validation-prepare
+      name: Prepare
       uses: SpiNNakerManchester/SupportScripts/actions/prepare@main
       with:
         python-version: ${{ matrix.python-version }}
@@ -213,14 +214,18 @@ jobs:
       with:
         package: ${{ inputs.ruff-packages }}
 
+  validation-tests:
+    if: inputs.test-directories != ''
+    strategy: *validation-strategy
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+
+    steps:
+    - *validation-prepare
     - name: Test with pytest
-      if: ${{ inputs.test-directories != ''}}
       uses: SpiNNakerManchester/SupportScripts/actions/pytest@main
       with:
         tests: ${{ inputs.test-directories }}
-        coverage: ${{ matrix.coverage == 'coverage' && inputs.coverage-package != '' }}
-        cover-packages: ${{ inputs.coverage-package }}
-        coveralls-token: ${{ secrets.GITHUB_TOKEN }}
       env:
         SPALLOC_USER: ${{ secrets.SPALLOC_USER }}
         SPALLOC_PASSWORD: ${{ secrets.SPALLOC_PASSWORD }}
